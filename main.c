@@ -1,0 +1,9 @@
+
+
+/*
+Main function
+*/
+void main() {
+
+    return 1;
+}
