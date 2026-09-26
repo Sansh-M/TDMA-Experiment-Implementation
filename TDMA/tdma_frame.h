@@ -12,6 +12,7 @@ typedef struct tdma_frame {
 } tdma_frame_t;
 
 //function to build the TDMA frame
-bool tdma_frame_build(tdma_frame_t *frame, int number_of_nodes, float beacon, uint8_t *node_ordering);
+bool tdma_frame_build(tdma_frame_t* frame, int number_of_nodes, float beacon, uint8_t *node_ordering);
 
-void tdma_frame_destroy(tdma_frame_t *frame);
+
+void tdma_frame_destroy(tdma_frame_t* *frame);

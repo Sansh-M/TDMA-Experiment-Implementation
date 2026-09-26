@@ -25,17 +25,43 @@ tdma_frame_t* controller_new_TDMA_frame(controller_packet_t *node_outputs) {
 
     uint8_t *node_orderings = (uint8_t *)malloc(sizeof(uint8_t) * 2 * NUMBER_OF_NODES); //initialize the frame queue
 
-    for (int id = 0; id < 2*NUMBER_OF_NODES; id++) {
-        //if statement ensures we loop back to node ordering second time to fill 2*N slots in frame
-        uint8_t current_node = NULL; //init
-        if (id > NUMBER_OF_NODES) {
-            current_node = sorted_nodes[id - NUMBER_OF_NODES];
-        } else {
-            current_node = sorted_nodes[id];
+    int slot_position = 0;
+
+    //gaurantee a slot in the schedule for every node in the first half of the schedule
+    for (int i = 0; i < NUMBER_OF_NODES; ++i) {
+        uint8_t id = sorted_nodes[i];
+        node_orderings[slot_position++] = id;
+
+        if (node_queue_lengths[id] > 0) {
+            --node_queue_lengths[id];
         }
-        
-        if (node_queue_lengths[current_node] > 0) {
-            node_orderings[id] = current_node;  //add to frame ordering if more than 0 packets waiting in Queue  
+    }
+
+    //for the remaining slots we add nodes that have the largest packet queue hence the msot demand. 
+    while (slot_position < 2 * NUMBER_OF_NODES) {
+        int best_id = -1;
+        int best_remaining = 0;
+
+        for (int i = 0; i < NUMBER_OF_NODES; ++i) {
+            int id = sorted_nodes[i];
+
+            if (node_queue_lengths[id] > 0 &&
+                node_queue_lengths[id] >= best_remaining) {
+                best_remaining = node_queue_lengths[id];
+                best_id = id;
+            }
+        }
+
+        if (best_id == -1) {
+            best_id = sorted_nodes[
+                (slot_position - NUMBER_OF_NODES) % NUMBER_OF_NODES
+            ];
+        }
+
+        node_orderings[slot_position++] = (uint8_t)best_id;
+
+        if (node_queue_lengths[best_id] > 0) {
+            --node_queue_lengths[best_id];
         }
     }
 
@@ -63,7 +89,8 @@ controller_packet_t* controller_listening() {
 }
 
 /*
-function that checks if a new TDMA frame must be computed.  
+function that checks if a new TDMA frame must be computed. Seperated into it's own function, to be called
+based on the chosen policy, for example Event-based TDMA waits for an event before calling this line. 
 */
 bool controller_new_frame_check(controller_packet_t *node_outputs, int packet_average) {
     //node_outputs is a list of controller packets which has been created from the packets received. 
@@ -77,6 +104,6 @@ bool controller_new_frame_check(controller_packet_t *node_outputs, int packet_av
 }
 
 
-void controller_transmit_tdma_frame(tdma_frame_t *frame) {
+void controller_transmit_tdma_frame(tdma_frame_t* frame) {
     //implement the transmission of the TDMA frame to the nodes, requires getting a time stamp for synchronization
 }
