@@ -1,0 +1,7 @@
+#ifndef TDMA_CONFIG_H
+#define TDMA_CONFIG_H
+
+#define NUMBER_OF_NODES 2
+#define MAX_PACKET_DEVIANCE 4
+
+#endif /* TDMA_CONFIG_H */

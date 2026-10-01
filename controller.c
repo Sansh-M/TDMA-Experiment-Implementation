@@ -5,8 +5,8 @@
 #include <string.h>
 #include "controller.h"
 #include "tdma_frame.h"
-#include "main.c"
 #include "helper.h"
+#include "config.h"
 
 
 /*

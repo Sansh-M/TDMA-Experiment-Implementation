@@ -22,7 +22,7 @@ int main() {
      The default ordering for the first tdma frame 
      */
     uint8_t* node_ordering = malloc(sizeof(uint8_t)*NUMBER_OF_NODES*2);
-    tdma_frame_t *frame = malloc(sizeof(frame));
+    tdma_frame_t *frame = malloc(sizeof *frame);
 
     if(node_ordering == NULL || frame == NULL) {
         free(node_ordering);
