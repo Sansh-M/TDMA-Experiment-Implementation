@@ -4,10 +4,7 @@
 #include <conio.h>
 #include "tdma_frame.h"
 #include "controller.h"
-
-const int NUMBER_OF_NODES = 4;  // currently hardcoding number of nodes to 4, later this needs to be done
-                                //dynamically based on connected nxp modules/ cooja simulation
-const int MAX_PACKET_DEVIANCE = 5; //maximum deviance of packets from the average packet length which triggers TDMA recomputation
+#include "config.h"
 
 
 /*
