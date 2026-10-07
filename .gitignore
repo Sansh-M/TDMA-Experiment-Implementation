@@ -1,6 +1,7 @@
 # Contiki firmware build outputs
 /build/
 /build-check.log
+/.vs/
 *.jn516x
 *.jn516x.bin
 *.o

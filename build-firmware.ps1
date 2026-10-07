@@ -21,6 +21,10 @@ $buildCommand = 'export PATH=/c/NXP/bstudio_nxp/msys/bin:/c/NXP/bstudio_nxp/sdk/
 Push-Location -LiteralPath $PSScriptRoot
 try {
     & $nxpShellPath --noprofile --norc -c $buildCommand
+    $buildInvocationSucceeded = $?
+    if (-not $buildInvocationSucceeded) {
+        throw 'The NXP build command did not complete successfully. See the error above.'
+    }
     if ($LASTEXITCODE -ne 0) {
         throw "Firmware build failed with exit code $LASTEXITCODE."
     }

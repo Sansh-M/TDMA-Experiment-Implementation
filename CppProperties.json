@@ -1,0 +1,62 @@
+{
+  "configurations": [
+    {
+      "name": "NXP JN5168",
+      "intelliSenseMode": "linux-gcc-x86",
+      "includePath": [
+        "${projectRoot}",
+        "${projectRoot}/TDMA",
+        "${projectRoot}/../../contiki-ng",
+        "${projectRoot}/../../contiki-ng/os",
+        "${projectRoot}/../../contiki-ng/os/sys",
+        "${projectRoot}/../../contiki-ng/os/lib",
+        "${projectRoot}/../../contiki-ng/os/dev",
+        "${projectRoot}/../../contiki-ng/os/net",
+        "${projectRoot}/../../contiki-ng/arch/platform/jn516x",
+        "${projectRoot}/../../contiki-ng/arch/platform/jn516x/dev",
+        "${projectRoot}/../../contiki-ng/arch/platform/jn516x/dev/dongle",
+        "C:/NXP/bstudio_nxp/sdk/Tools/ba-elf-ba2-r36379/lib/gcc/ba-elf/4.7.4/include",
+        "C:/NXP/bstudio_nxp/sdk/Tools/ba-elf-ba2-r36379/lib/gcc/ba-elf/4.7.4/include-fixed",
+        "C:/NXP/bstudio_nxp/sdk/Tools/ba-elf-ba2-r36379/ba-elf/include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Platform/Common/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Platform/DK4/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/Common/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/AppApi/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/MAC/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/MMAC/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/HardwareApi/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/Aes/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/DBG/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/TimerServer/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/PDM/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/MicroSpecific/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/Recal/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/ProductionTestApi/Include",
+        "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/Xcv/Include"
+      ],
+      "defines": [
+        "CONTIKI=1",
+        "CONTIKI_TARGET_JN516X=1",
+        "JN516x=5160",
+        "JN5168=5168",
+        "JENNIC_CHIP_NAME=_JN5168",
+        "JENNIC_CHIP_FAMILY_NAME=_JN516x",
+        "JENNIC_CHIP=JN5168",
+        "JENNIC_CHIP_JN5168",
+        "JENNIC_CHIP_FAMILY=JN516x",
+        "JENNIC_CHIP_FAMILY_JN516x",
+        "JENNIC_STACK_MAC",
+        "JENNIC_MAC_MiniMac",
+        "JENNIC_PCB=DEVKIT4",
+        "JENNIC_PCB_DEVKIT4",
+        "DONGLE_NODE",
+        "JN5168_M00",
+        "EMBEDDED",
+        "WATCHDOG_ENABLED",
+        "MAC_CONF_WITH_CSMA=1",
+        "NETSTACK_CONF_WITH_NULLNET=1",
+        "ROUTING_CONF_NULLROUTING=1"
+      ]
+    }
+  ]
+}

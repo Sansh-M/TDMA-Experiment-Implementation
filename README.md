@@ -51,3 +51,19 @@ When adding firmware applications, list their source names without `.c` in
 `CONTIKI_PROJECT` in the Makefile. The build script can then select an application
 with `-Application`, for example `./build-firmware.ps1 -Application coordinator`
 for a future `coordinator.c` application.
+
+## Visual Studio header lookup
+
+In Visual Studio, choose **File > Open > Folder** and open this
+`TDMA-Experiment-Implementation` folder. Select **NXP JN5168** in the C++
+configuration dropdown if it is not already selected.
+
+`CppProperties.json` gives Visual Studio IntelliSense the Contiki platform,
+NXP SDK, and C library header paths. Its 32-bit GCC parser mode supports code
+browsing; the actual firmware is compiled for the BA architecture by the NXP
+compiler through `build-firmware.ps1`.
+
+The editor header paths and the Makefile build settings are separate. Keep
+`#include "contiki.h"` in the application. If an include-path error remains
+after opening the folder and selecting the configuration, close and reopen
+the source file so Visual Studio can refresh its analysis.
