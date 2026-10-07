@@ -7,12 +7,14 @@
 #include "tdma_frame.h"
 #include "helper.h"
 #include "config.h"
+#include "contiki.h"
 
 
 /*
 Function to create a new TDMA frame when requested
 */
-tdma_frame_t* controller_new_TDMA_frame(controller_packet_t *node_outputs) {
+tdma_frame_t* controller_new_TDMA_frame(data_packets_t *node_outputs) {
+
     if (node_outputs == NULL) {
         return NULL; //error handling
     }
@@ -79,12 +81,11 @@ tdma_frame_t* controller_new_TDMA_frame(controller_packet_t *node_outputs) {
 
 
 /*
-function that collects incoming packets and stores them in list of controller_packet
-
+function that collects incoming packets and stores them in list of data_packets structs. 
 */
-controller_packet_t* controller_listening() {
+data_packets_t* controller_listening() {
     //TODO:: Implement the actual communication between nodes for the collection of packets
-    controller_packet_t *node_outputs = (controller_packet_t *)malloc(2 * NUMBER_OF_NODES * sizeof(controller_packet_t));
+    data_packets_t *node_outputs = (data_packets_t *)malloc(2 * NUMBER_OF_NODES * sizeof(data_packets_t));
     return node_outputs;
 }
 
@@ -92,7 +93,7 @@ controller_packet_t* controller_listening() {
 function that checks if a new TDMA frame must be computed. Seperated into it's own function, to be called
 based on the chosen policy, for example Event-based TDMA waits for an event before calling this line. 
 */
-bool controller_new_frame_check(controller_packet_t *node_outputs, int packet_average) {
+bool controller_new_frame_check(data_packets_t *node_outputs, int packet_average) {
     //node_outputs is a list of controller packets which has been created from the packets received. 
     for (int i = 0; i < 2 * NUMBER_OF_NODES; i++) {
         if (node_outputs[i].queue_length > packet_average + MAX_PACKET_DEVIANCE 

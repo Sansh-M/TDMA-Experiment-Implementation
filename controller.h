@@ -7,14 +7,17 @@
 #include <stdbool.h>
 #include <string.h>
 #include "tdma_frame.h" 
+#include "helper.h"
+#include "config.h"
+#include "contiki.h"
 
 
 //computes the next TDMA frame using the number of packets in the queue of each node. 
-tdma_frame_t* controller_new_TDMA_frame(controller_packet_t *node_outputs);
+tdma_frame_t* controller_new_TDMA_frame(data_packets_t *node_outputs);
 
-controller_packet_t* controller_listening();
+data_packets_t* controller_listening();
 
-bool controller_new_frame_check(controller_packet_t *node_queue, int packet_average);
+bool controller_new_frame_check(data_packets_t *node_queue, int packet_average);
 
 //function to send the tdma frames over to nodes in the network
 void controller_transmit_tdma_frame(tdma_frame_t *frame);
