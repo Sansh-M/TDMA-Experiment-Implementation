@@ -71,6 +71,18 @@ compiler probing; the installed BA compiler uses an older toolchain, and
 its header paths are supplied explicitly. The 32-bit GCC IntelliSense mode
 supports browsing but does not model the BA architecture exactly.
 
+### Windows desktop prototype
+
+For `main.c`, select **Windows prototype** through **C/C++: Select a
+Configuration**. This configuration uses the installed Microsoft C compiler
+and Windows SDK so that `<conio.h>`, `_kbhit()`, and `_getch()` resolve.
+Select **NXP JN5168** when editing Contiki firmware applications.
+
+`conio.h` provides Windows console keyboard functions and is unavailable in
+the NXP firmware toolchain. The current `main.c` runs on the laptop. A future
+dongle application needs a Contiki process and an appropriate event or serial
+input mechanism for stopping an experiment.
+
 Keep `#include "contiki.h"`. Firmware compilation still uses
 `build-firmware.ps1`. A dongle is not required for header lookup or building;
 connect one when programming firmware or reading its serial output.

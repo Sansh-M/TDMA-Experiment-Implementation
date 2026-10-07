@@ -1,3 +1,6 @@
+#ifndef CONTROLLER_H
+#define CONTROLLER_H
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -21,4 +24,6 @@ bool controller_new_frame_check(controller_packet_t *node_queue, int packet_aver
 
 //function to send the tdma frames over to nodes in the network
 void controller_transmit_tdma_frame(tdma_frame_t *frame);
+
+#endif /* CONTROLLER_H */
 

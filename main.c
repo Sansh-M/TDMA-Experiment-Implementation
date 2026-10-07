@@ -22,6 +22,7 @@ int main() {
     tdma_frame_t *frame = malloc(sizeof *frame);
 
     if(node_ordering == NULL || frame == NULL) {
+        printf("Memory allocation failed for node_ordering or frame\n");
         free(node_ordering);
         free(frame);
         return EXIT_FAILURE;

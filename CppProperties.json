@@ -55,7 +55,17 @@
         "WATCHDOG_ENABLED",
         "MAC_CONF_WITH_CSMA=1",
         "NETSTACK_CONF_WITH_NULLNET=1",
-        "ROUTING_CONF_NULLROUTING=1"
+        "ROUTING_CONF_NULLROUTING=1",
+        "__GNUC__=4",
+        "__GNUC_MINOR__=7",
+        "__GNUC_PATCHLEVEL__=4",
+        "__STDC_HOSTED__=1",
+        "__CHAR_BIT__=8",
+        "__SCHAR_MAX__=127",
+        "__SHRT_MAX__=32767",
+        "__INT_MAX__=2147483647",
+        "__LONG_MAX__=2147483647L",
+        "__LONG_LONG_MAX__=9223372036854775807LL"
       ]
     }
   ]

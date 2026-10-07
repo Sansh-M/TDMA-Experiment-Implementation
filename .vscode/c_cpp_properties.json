@@ -38,6 +38,16 @@
                 "C:/NXP/bstudio_nxp/sdk/JN-SW-4163/Components/Xcv/Include"
             ],
             "defines": [
+                "__GNUC__=4",
+                "__GNUC_MINOR__=7",
+                "__GNUC_PATCHLEVEL__=4",
+                "__STDC_HOSTED__=1",
+                "__CHAR_BIT__=8",
+                "__SCHAR_MAX__=127",
+                "__SHRT_MAX__=32767",
+                "__INT_MAX__=2147483647",
+                "__LONG_MAX__=2147483647L",
+                "__LONG_LONG_MAX__=9223372036854775807LL",
                 "CONTIKI=1",
                 "CONTIKI_TARGET_JN516X=1",
                 "JN516x=5160",
@@ -60,6 +70,19 @@
                 "NETSTACK_CONF_WITH_NULLNET=1",
                 "ROUTING_CONF_NULLROUTING=1"
             ]
+        },
+        {
+            "name": "Windows prototype",
+            "compilerPath": "C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/cl.exe",
+            "intelliSenseMode": "windows-msvc-x64",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "windowsSdkVersion": "10.0.28000.0",
+            "includePath": [
+                "${workspaceFolder}",
+                "${workspaceFolder}/TDMA"
+            ],
+            "defines": []
         }
     ],
     "version": 4,
