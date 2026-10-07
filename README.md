@@ -52,6 +52,29 @@ When adding firmware applications, list their source names without `.c` in
 with `-Application`, for example `./build-firmware.ps1 -Application coordinator`
 for a future `coordinator.c` application.
 
+## Visual Studio Code header lookup
+
+Open this `TDMA-Experiment-Implementation` folder in VS Code. The file
+`.vscode/c_cpp_properties.json` supplies the Contiki, NXP SDK, and C library
+header paths for the **NXP JN5168** configuration.
+
+Click the C/C++ configuration label in the bottom-right status bar (it may
+initially say **Win32**) and select **NXP JN5168**. If the label is hidden,
+press **Ctrl+Shift+P**, run **C/C++: Select a Configuration**, and select
+**NXP JN5168**. If the old include error remains, run **Developer: Reload
+Window** from the same Command Palette.
+
+The workspace setting in `.vscode/settings.json` clears the default
+configuration provider so another extension cannot replace these manual
+header paths. The compiler path is deliberately empty to skip automatic
+compiler probing; the installed BA compiler uses an older toolchain, and
+its header paths are supplied explicitly. The 32-bit GCC IntelliSense mode
+supports browsing but does not model the BA architecture exactly.
+
+Keep `#include "contiki.h"`. Firmware compilation still uses
+`build-firmware.ps1`. A dongle is not required for header lookup or building;
+connect one when programming firmware or reading its serial output.
+
 ## Visual Studio header lookup
 
 In Visual Studio, choose **File > Open > Folder** and open this
