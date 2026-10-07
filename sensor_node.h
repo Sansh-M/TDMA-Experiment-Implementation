@@ -10,8 +10,15 @@
 #include "tdma_frame.h"
 #include "helper.h"
 #include "config.h"
-
+#include "contiki.h"
+#include "net/netstack.h"
+#include "net/nullnet/nullnet.h"
+#include "lib/random.h"
 #endif /* SENSOR_NODE_H */
 
+
+
+//function to create the packet and add it to the sensor node's queue 
+void sensor_node_create_packet(data_packets_t *packets, float sensor_data);
 
 
