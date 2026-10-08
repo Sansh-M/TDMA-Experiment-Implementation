@@ -1,6 +1,8 @@
 #ifndef SENSOR_NODE_H
 #define SENSOR_NODE_H
 
+#define SENSOR_NODE_ID 1 //unique id for each sensor node in the network. This is used to identify the node in the TDMA frame and in the controller's list of packets.
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
