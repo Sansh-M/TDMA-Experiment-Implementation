@@ -13,4 +13,6 @@ bool sensor_node_create_packet(float sensor_data);
 /* Callback for receiving TDMA frames from the controller. */
 static void sensor_node_receive_TDMA_frame(const void *data, uint16_t len, const linkaddr_t *src, const linkaddr_t *dest);
 
+uint8_t *convert_to_uint8_array(const data_packets_t *packet);
+
 #endif 

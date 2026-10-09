@@ -14,7 +14,7 @@ Contains external helper functions for controller and TDMA as well as data struc
 //definition of struct of controller packets 
 typedef struct data_packets {
     uint8_t node_id;
-    int queue_length; 
+    uint8_t queue_length; 
     float sensor_data;  //sensor data is now a single float 
 } data_packets_t;
 
