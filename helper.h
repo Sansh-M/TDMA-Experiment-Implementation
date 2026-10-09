@@ -6,7 +6,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <string.h>
-#include "controller.h"
 
 /*
 Contains external helper functions for controller and TDMA as well as data structures shared between controller and sensor nodes 

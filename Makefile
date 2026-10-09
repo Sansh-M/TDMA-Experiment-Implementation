@@ -1,4 +1,4 @@
-CONTIKI_PROJECT = contiki-check
+CONTIKI_PROJECT = contiki-check sensor_node
 all: $(CONTIKI_PROJECT)
 
 
@@ -11,5 +11,9 @@ MAKE_NET = MAKE_NET_NULLNET
 
 # Make the project's TDMA headers available to application source files.
 PROJECTDIRS += TDMA
+
+ifdef SENSOR_NODE_ID
+CFLAGS += -DSENSOR_NODE_ID=$(SENSOR_NODE_ID)
+endif
 
 include $(CONTIKI)/Makefile.include
