@@ -11,10 +11,13 @@
 #include "net/netstack.h"
 #include "net/nullnet/nullnet.h"
 #include "lib/random.h"
-#define SENSOR_NODE_ID 1 //unique id for each sensor node in the network. This is used to identify the node in the TDMA frame and in the controller's list of packets.
+#include "sensor_node.h"
+
+
+
 
 //initiaize the queue of packets for the sensor nodes
-static data_packets_t *packet_queue = malloc(sizeof(data_packets_t)*MAX_PACKETS_QUEUE);
+static data_packets_t packet_queue[MAX_PACKETS_QUEUE];
 static unsigned packet_count = 0; //counter to keep track of the number of packets in the queue
 static tdma_frame_t *frame = malloc(sizeof(tdma_frame_t));
 
@@ -25,13 +28,12 @@ PROCESS(sensor_node_transmit_process, "Sensor Node transmit Process");
 AUTOSTART_PROCESSES(&sensor_node_process, &sensor_node_transmit_process);
 
 PROCESS_THREAD(sensor_node_process, ev, data) {
-    
     static struct etimer generation_timer;
 
     PROCESS_BEGIN();
 
     while(1) {
-        e_timer_set(&generation_timer, 
+        etimer_set(&generation_timer, 
             ( 1 + random_rand() % 10)*CLOCK_SECOND); //set the timer to a random value between 1 and 10 seconds
         
         PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&generation_timer)); //wait for the timer to expire
@@ -55,7 +57,7 @@ PROCESS_THREAD(sensor_node_transmit_process, ev, data) {
     //determine the node rank which is position of the current sensor node in the TDMA frame, used to calculate waiting time 
     for (int i = 0; i < 2*NUMBER_OF_NODES; i++) {
         if (frame->node_ordering[i] == SENSOR_NODE_ID) {
-            uint8_t node_rank = i;
+            node_rank = i;
             break;
         }
     }
@@ -70,15 +72,24 @@ PROCESS_THREAD(sensor_node_transmit_process, ev, data) {
 function that creates the packets that need to be transmitted and adds them to the sensor node's queue
 */
 bool sensor_node_create_packet(float sensor_data) {
-    
+    data_packets_t *new_packet = malloc(sizeof(data_packets_t));
+
+    if(new_packet == NULL) {
+        printf("Error: Failed to allocate memory for new packet\n");
+        return false;
+    }
+
+    new_packet->sensor_data = sensor_data;
+    new_packet->node_id = SENSOR_NODE_ID;
+    new_packet->queue_length = packet_count + 1; //update the queue length
+
     if (packet_count >= MAX_PACKETS_QUEUE) {
         printf("Packet queue is full for sensor node %d", SENSOR_NODE_ID);
         return false; //error for full queue
     }
 
-    packet_queue[packet_count].sensor_data = sensor_data;
-    packet_queue[packet_count].node_id = SENSOR_NODE_ID;
-    packet_queue[packet_count].queue_length = packet_count + 1; //update the queue length
+    packet_queue[packet_count] = *new_packet; //add the new packet to the queue
+    free(new_packet); //free the allocated memory for the new packet
     packet_count++;
     return true;
 }

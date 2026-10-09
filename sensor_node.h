@@ -10,4 +10,7 @@
 /* Returns false when the queue is full; retains previously queued readings. */
 bool sensor_node_create_packet(float sensor_data);
 
-#endif /* SENSOR_NODE_H */
+/* Callback for receiving TDMA frames from the controller. */
+static void sensor_node_receive_TDMA_frame(const void *data, uint16_t len, const linkaddr_t *src, const linkaddr_t *dest);
+
+#endif 
