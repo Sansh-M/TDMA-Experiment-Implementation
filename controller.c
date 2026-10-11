@@ -8,6 +8,22 @@
 #include "helper.h"
 #include "config.h"
 #include "contiki.h"
+#include "net/netstack.h"
+#include "net/nullnet/nullnet.h"
+
+static data_packets_t *node_outputs[2 * NUMBER_OF_NODES]; 
+
+PROCESS(controller_process, "Controller Process");
+AUTOSTART_PROCESSES(&controller_process);
+
+PROCESS_THREAD(controller_process, ev, data) {
+
+    PROCESS_BEGIN();
+
+    printf("Controller process started\n");
+    nullnet_set_input_callback(controller_listening);
+
+}
 
 
 /*
@@ -83,9 +99,9 @@ tdma_frame_t* controller_new_TDMA_frame(data_packets_t *node_outputs) {
 /*
 function that collects incoming packets and stores them in list of data_packets structs. 
 */
-data_packets_t* controller_listening() {
+static void controller_listening(const void *data, uint16_t len, const linkaddr_t *src, const linkaddr_t *dest) {
     //TODO:: Implement the actual communication between nodes for the collection of packets
-    data_packets_t *node_outputs = (data_packets_t *)malloc(2 * NUMBER_OF_NODES * sizeof(data_packets_t));
+    node_outputs = (data_packets_t *)data; //cast the incoming data to data_packet_t
     return node_outputs;
 }
 

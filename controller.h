@@ -15,8 +15,7 @@
 //computes the next TDMA frame using the number of packets in the queue of each node. 
 tdma_frame_t* controller_new_TDMA_frame(data_packets_t *node_outputs);
 
-data_packets_t* controller_listening();
-
+static void controller_listening(const void *data, uint16_t len, const linkaddr_t *src, const linkaddr_t *dest);
 bool controller_new_frame_check(data_packets_t *node_queue, int packet_average);
 
 //function to send the tdma frames over to nodes in the network
