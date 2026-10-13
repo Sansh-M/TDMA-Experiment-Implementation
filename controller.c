@@ -12,8 +12,8 @@
 #include "config.h"
 
 
-#define DATA_SLOT_COUNT (2 * NUMBER_OF_NODES)
-#define FRAME_SLOT_COUNT (DATA_SLOT_COUNT + 1)
+#define DATA_SLOT_COUNT (2 * NUMBER_OF_NODES) //number of node packets that can be added to the tdma frame 
+#define FRAME_SLOT_COUNT (DATA_SLOT_COUNT + 1) // number of slots in the frame including  beacon 
 
 #define PACKET_WIRE_SIZE \
     (sizeof(float) + 2 * sizeof(uint8_t))
@@ -107,40 +107,43 @@ tdma_frame_t* controller_new_TDMA_frame(data_packets_t *node_outputs) {
     int slot_position = 0;
 
     //gaurantee a slot in the schedule for every node in the first half of the schedule
-    for (int i = 0; i < NUMBER_OF_NODES; ++i) {
+    for (int i = 0; i < NUMBER_OF_NODES; i++) {
         uint8_t id = sorted_nodes[i];
         node_orderings[slot_position++] = id;
 
         if (node_queue_lengths[id] > 0) {
-            --node_queue_lengths[id];
+            node_queue_lengths[id]--;
         }
     }
 
-    //for the remaining slots we add nodes that have the largest packet queue hence the msot demand. 
-    while (slot_position < 2 * NUMBER_OF_NODES) {
-        int best_id = -1;
-        int best_remaining = 0;
+    uint32_t total_demand = 0;
+    const uint32_t adaptive_slots = DATA_SLOT_COUNT - NUMBER_OF_NODES;
 
-        for (int i = 0; i < NUMBER_OF_NODES; ++i) {
-            int id = sorted_nodes[i];
+    for (int i = 0; i < NUMBER_OF_NODES; i++) {
+        total_demand += (uint32_t)node_queue_lengths[i];
+    }
 
-            if (node_queue_lengths[id] > 0 &&
-                node_queue_lengths[id] >= best_remaining) {
-                best_remaining = node_queue_lengths[id];
-                best_id = id;
+    if (total_demand == 0) {
+        //no additional demand
+        for (int i = 0; i < NUMBER_OF_NODES; i++) {
+            node_orderings[slot_position++] = sorted_nodes[i];
+        }
+    } else {
+        //allocate  ( E*d_i/total_demand) extra slots
+        for (int i = 0; i < NUMBER_OF_NODES; i++) {
+            uint8_t id = sorted_nodes[i];
+            
+            //compute how many extra slots are needed
+            uint32_t extra_slots = (adaptive_slots * (uint32_t)node_queue_lengths[id]) / total_demand;
+
+            for (uint32_t j = 0; j < extra_slots; j++) {
+                node_orderings[slot_position++] = id;
             }
         }
-
-        if (best_id == -1) {
-            best_id = sorted_nodes[
-                (slot_position - NUMBER_OF_NODES) % NUMBER_OF_NODES
-            ];
-        }
-
-        node_orderings[slot_position++] = (uint8_t)best_id;
-
-        if (node_queue_lengths[best_id] > 0) {
-            --node_queue_lengths[best_id];
+        
+        //add nodes to the frame if 
+        while (slot_position < DATA_SLOT_COUNT) {
+            node_orderings[slot_position++] = sorted_nodes[0];
         }
     }
 
