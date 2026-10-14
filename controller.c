@@ -88,7 +88,7 @@ tdma_frame_t* controller_new_TDMA_frame(data_packets_t *node_outputs) {
         sorted_nodes[i] = (uint8_t)i;
     }
 
-    /* Rank node IDs locally; helper_mergesort() is not implemented yet. */
+    //sort node_ids based on node packet queue length
     for (int i = 1; i < NUMBER_OF_NODES; i++) {
         uint8_t id = sorted_nodes[i];
         int position = i;

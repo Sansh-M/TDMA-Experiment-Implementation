@@ -18,7 +18,5 @@ typedef struct data_packets {
     float sensor_data;  //sensor data is now a single float 
 } data_packets_t;
 
-//function to compute new node orderings using queue legths of each node
-uint8_t *helper_mergesort(int* node_queue_lengths);
 
 #endif /* HELPER_H */
